@@ -20,8 +20,8 @@
         "show_preference": false,
         "offer_line": "Your first order*",
         "submit_label": "Get My Code",
-        "success_text": "Your 10% code is on its way. It is yours alone and good for 7 days on your first order. Stetson and Resistol hats are not included, per Stetson and Resistol rules.",
-        "legal_text": "<p>*Some product exclusions apply. Stetson and Resistol hats are not included, per Stetson and Resistol rules.</p><p>By signing up you agree to our <a href=\"/policies/terms-of-service\">Terms &amp; Conditions</a>. More information in our <a href=\"/policies/privacy-policy\">Privacy Policy</a>. Full offer terms are in your welcome email.</p>"
+        "success_text": "Your 10% code is on its way. It is yours alone and good for 7 days on your first order. Stetson and Resistol hats are not included, per Stetson and Resistol rules for all official retailers.",
+        "legal_text": "<p>*Some product exclusions apply. Stetson and Resistol hats are not included, per Stetson and Resistol rules for all official retailers.</p><p>By signing up you agree to our <a href=\"/policies/terms-of-service\">Terms &amp; Conditions</a>. More information in our <a href=\"/policies/privacy-policy\">Privacy Policy</a>. Full offer terms are in your welcome email.</p>"
       }
     },
     "popup_promo_expanding": {

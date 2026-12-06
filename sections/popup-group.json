@@ -15,7 +15,7 @@
       "type": "popup-signup",
       "name": "Mailing list sign-up",
       "settings": {
-        "image": "shopify://shop_images/moon-ridge-popup-signup-felt-hat.jpg",
+        "image": "shopify://shop_images/moon-ridge-popup-signup-hat-wall.jpg",
         "success_image": "shopify://shop_images/moon-ridge-popup-steaming-hat.jpg",
         "show_preference": false,
         "offer_line": "Your first order*",

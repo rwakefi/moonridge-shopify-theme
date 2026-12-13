@@ -379,11 +379,12 @@ cart-cross-sell[hidden],
     font-size: 1.2rem !important;
     letter-spacing: 0.08em !important;
   }
+}
 
-  /* The chat bubble sat on top of the Check out area while the cart was open. */
-  body:has(cart-drawer.active) shopify-chat,
-  body:has(cart-drawer.active) inbox-online-store-chat,
-  body:has(cart-drawer.active) #ShopifyChat {
-    display: none !important;
-  }
+/* The chat bubble sat on top of the Check out button while the cart was open.
+   Applies at every screen size: on desktop it covered the right half of the button. */
+body:has(cart-drawer.active) shopify-chat,
+body:has(cart-drawer.active) inbox-online-store-chat,
+body:has(cart-drawer.active) #ShopifyChat {
+  display: none !important;
 }

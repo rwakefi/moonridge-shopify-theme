@@ -29,7 +29,28 @@ body shopify-chat::part(activator)::after {
   right: 6px;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: 50% !important;
   background: #2fa36b;
   box-shadow: 0 0 0 2px #111111;
+}
+
+/* Keep the chat helper from obscuring shopping and booking controls on phones. */
+@media screen and (max-width: 749px) {
+  body shopify-chat::part(activator) {
+    width: 48px !important;
+    height: 48px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    border-radius: 50% !important;
+  }
+
+  body shopify-chat::part(activator)::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  body shopify-chat::part(activator)::after {
+    top: 3px;
+    right: 3px;
+  }
 }

@@ -173,13 +173,18 @@
         {%- if in_store_only == false and product.selected_or_first_available_variant.requires_shipping -%}
           <p class="product-form__shipping-note caption-large">
             {%- if product.tags contains 'Ballcaps' -%}
-              $6 U.S. shipping
+              $6 U.S. shipping. Taxes calculated at checkout.
             {%- else -%}
-              Free U.S. shipping on orders over $99 &middot; $15 standard
+              U.S. shipping: $15 standard, or free ground shipping on orders over $99. Taxes calculated at checkout.
             {%- endif -%}
           </p>
         {%- endif -%}
-        {%- if block.settings.conversion_reassurance != blank -%}
+        {%- liquid
+          if product.options contains 'Size' or product.options contains 'Hat Size' or product.options contains 'Fit'
+            assign show_sizing_reassurance = true
+          endif
+        -%}
+        {%- if block.settings.conversion_reassurance != blank and show_sizing_reassurance -%}
           <p class="product-form__reassurance caption-large">
             {{ block.settings.conversion_reassurance }}
           </p>

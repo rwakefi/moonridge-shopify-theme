@@ -52,10 +52,18 @@
       </figure>
     {%- endif -%}
 
-    {% render 'hat-education-shop-cta' %}
+    {%- if article.handle == 'cowboy-hat-brim-shapes' -%}
+      {% render 'brim-guide-jump' %}
+    {%- else -%}
+      {% render 'hat-education-shop-cta' %}
+    {%- endif -%}
 
     <div class="he-article__body rte">
-      {{ article.content }}
+      {%- if article.handle == 'cowboy-hat-brim-shapes' -%}
+        {% render 'brim-guide-body', article: article %}
+      {%- else -%}
+        {{ article.content }}
+      {%- endif -%}
     </div>
 
     {% render 'hat-education-faq', article: article, blog: blog %}
@@ -63,7 +71,9 @@
 
   <script src="{{ 'hat-education-article.js' | asset_url }}" defer="defer"></script>
 
-  {% render 'hat-education-shop', unique_id: 'hat-ed-article' %}
+  {%- unless article.handle == 'cowboy-hat-brim-shapes' -%}
+    {% render 'hat-education-shop', unique_id: 'hat-ed-article' %}
+  {%- endunless -%}
 
   <div class="he-article__inner he-article__inner--after page-width">
     <aside class="he-article__cta" aria-label="Next steps">

@@ -1,0 +1,54 @@
+{%- comment -%}
+  Brim shapes guide — in-stock hats for one brim shape.
+  Params: brim_value (exact custom.brim_shape choice), brim_label, products (array from brim-guide-body)
+{%- endcomment -%}
+{%- liquid
+  assign bg_count = 0
+  for p in products
+    assign p_brims = p.metafields.custom.brim_shape.value
+    if p.available and p.featured_media and p_brims contains brim_value
+      assign bg_count = bg_count | plus: 1
+    endif
+  endfor
+-%}
+<div class="bg-row" aria-label="In-stock {{ brim_label | escape }} hats">
+  <div class="bg-row__head">
+    <span class="bg-row__eyebrow">In stock</span>
+    <span class="bg-row__title">{{ brim_label | escape }} brims</span>
+  </div>
+  {%- if bg_count > 0 -%}
+    <ul class="bg-row__track" role="list">
+      {%- assign bg_shown = 0 -%}
+      {%- for p in products -%}
+        {%- if bg_shown >= 10 -%}{%- break -%}{%- endif -%}
+        {%- assign p_brims = p.metafields.custom.brim_shape.value -%}
+        {%- unless p.available and p.featured_media and p_brims contains brim_value -%}{%- continue -%}{%- endunless -%}
+        {%- assign bg_shown = bg_shown | plus: 1 -%}
+        <li class="bg-card">
+          <a class="bg-card__link" href="{{ p.url }}?ref=brim-guide">
+            <span class="bg-card__media">
+              <img
+                src="{{ p.featured_media | image_url: width: 400 }}"
+                alt="{{ p.featured_media.alt | default: p.title | escape }}"
+                width="400"
+                height="400"
+                loading="lazy"
+              >
+            </span>
+            <span class="bg-card__title">{{ p.title | escape }}</span>
+            <span class="bg-card__price">{{ p.price | money }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- else -%}
+    <div class="bg-row__empty">
+      No {{ brim_label | escape }} hats on the shelf right now. We set this brim on felt we carry. <a href="https://moonridgecompany.setmore.com">Book a fitting</a> or call <a href="tel:+14794302667">(479) 430-2667</a>.
+    </div>
+  {%- endif -%}
+  <div class="bg-row__more">
+    <a href="{{ routes.collections_url }}/felt-hats?ref=brim-guide">Shop felt hats</a>
+    <span aria-hidden="true">·</span>
+    <a href="{{ routes.collections_url }}/straw-hats?ref=brim-guide">Shop straw hats</a>
+  </div>
+</div>

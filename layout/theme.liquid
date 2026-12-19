@@ -52,11 +52,11 @@
     -%}
     <meta name="robots" content="{{ robots_content }}">
     <link rel="canonical" href="{{ canonical_url }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ 'moonridge-favicon-16.png' | asset_url }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ 'moonridge-favicon-32.png' | asset_url }}">
-    <link rel="icon" type="image/png" sizes="48x48" href="{{ 'moonridge-favicon-48.png' | asset_url }}">
-    <link rel="shortcut icon" type="image/png" href="{{ 'moonridge-favicon-32.png' | asset_url }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ 'moonridge-apple-touch-icon.png' | asset_url }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ 'moonridge-hat-finder-app-icon.png' | asset_url }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ 'moonridge-hat-finder-app-icon.png' | asset_url }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ 'moonridge-hat-finder-app-icon.png' | asset_url }}">
+    <link rel="shortcut icon" type="image/png" href="{{ 'moonridge-hat-finder-app-icon.png' | asset_url }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ 'moonridge-hat-finder-app-icon.png' | asset_url }}">
 
     {%- liquid
       assign brand_suffix = " | Moon Ridge Hats and Heritage"
@@ -101,6 +101,12 @@
       elsif request.page_type == 'page'
         if page.handle == 'insiders-list'
           assign full_title = "Join the Moon Ridge Insider List | Moon Ridge Hats & Heritage"
+        elsif page.handle == 'moonridge-faqs'
+          assign full_title = "Hat Shaping, Sizing and Care FAQs | Moon Ridge"
+        elsif page.handle == 'book-moonridge'
+          assign full_title = "Hat Bar Events in Fayetteville, AR | Moon Ridge"
+        elsif page.handle == 'new-location'
+          assign full_title = "Visit Moon Ridge in Fayetteville, AR | Hours and Directions"
         elsif page.metafields.global.title_tag.value != blank
           assign full_title = page.metafields.global.title_tag.value
         elsif page.metafields.global.title_tag != blank
@@ -175,6 +181,12 @@
       assign meta_description = page_description | default: shop.description | default: shop.name
       if request.page_type == 'index'
         assign meta_description = "Arkansas's Original Hat Bar at Moon Ridge in Fayetteville. Custom fit, shape, and style Stetson & Resistol hats — book a free fitting or shop online today."
+      elsif request.page_type == 'page' and page.handle == 'moonridge-faqs'
+        assign meta_description = "Get answers about hat sizing, fitting, shaping, cleaning, shipping, and returns from Moon Ridge Hats and Heritage in Fayetteville, Arkansas."
+      elsif request.page_type == 'page' and page.handle == 'book-moonridge'
+        assign meta_description = "Plan a Moon Ridge hat bar for weddings, private parties, corporate events, or pop-ups. Guests can get fitted, shaped, and personalized hats in Fayetteville or at your venue."
+      elsif request.page_type == 'page' and page.handle == 'new-location'
+        assign meta_description = "Visit Moon Ridge Hats and Heritage at 2852 N. College Ave in Fayetteville, AR. Walk in Wednesday to Saturday, 11am to 6pm, or book a free fitting."
       elsif page.handle == 'custom-hat-bar'
         assign meta_description = "Arkansas's Original Hat Bar in Fayetteville. Fit, crown shaping, and trim customization with trained designers. Book a Free Hat Experience today."
       elsif page.handle == 'hat-sizing'

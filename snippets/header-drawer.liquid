@@ -43,10 +43,6 @@
                   if link.handle == 'roots' or link_title_lc == 'roots'
                     assign roots_menu_match = true
                   endif
-                  assign drawer_parent_link = false
-                  if link.url != blank and link.url != '#'
-                    assign drawer_parent_link = true
-                  endif
                 -%}
                 <li>
                   {%- if hats_hub_match -%}
@@ -103,20 +99,6 @@
                             {{ link.title | escape }}
                           </button>
                           <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
-                            {%- if drawer_parent_link -%}
-                              <li>
-                                <a
-                                  id="HeaderDrawer-{{ link.handle }}-shop-all"
-                                  href="{{ link.url }}"
-                                  class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
-                                  {% if link.current %}
-                                    aria-current="page"
-                                  {% endif %}
-                                >
-                                  {% if link.type == 'collection_link' or link.type == 'catalog_link' %}SHOP ALL{% else %}VIEW ALL{% endif %} {{ link.title | escape }}
-                                </a>
-                              </li>
-                            {%- endif -%}
                             {%- for childlink in link.links -%}
                               <li>
                                 {%- if childlink.links == blank -%}

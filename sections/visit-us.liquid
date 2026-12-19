@@ -131,6 +131,7 @@
               {{ section.settings.address | escape }}
             </a>
           </p>
+          <a class="visit-us__contact-link" href="{{ section.settings.map_link | default: 'https://www.google.com/maps?q=2852+N+College+Ave,+Fayetteville,+AR+72703' }}" rel="noopener noreferrer" target="_blank">Get directions →</a>
 
           {%- if section.settings.phone != blank -%}
             <a class="visit-us__contact-link" href="tel:{{ phone_href }}">{{ section.settings.phone | escape }}</a>

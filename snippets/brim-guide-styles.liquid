@@ -1,0 +1,56 @@
+{%- comment -%} Styles for the brim shapes guide (brim-guide-*). Root font is 10px. {%- endcomment -%}
+<style>
+  .bg-jump { max-width: 69rem; margin: 0 auto 3.4rem; padding: 2.4rem 0; border-top: 1px solid rgba(49,33,16,.14); border-bottom: 1px solid rgba(49,33,16,.14); text-align: center; }
+  .bg-jump .he-shopcta__eyebrow { margin: 0 0 .7rem; font-family: var(--font-heading-family); font-size: 1.2rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--he-accent, #a88467); }
+  .bg-jump .he-shopcta__line { margin: 0 0 2rem; font-family: var(--font-heading-family); font-size: 2rem; font-weight: 500; line-height: 1.4; letter-spacing: .02em; color: var(--he-ink, #312110); }
+  .bg-jump__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+  .bg-jump__links a { display: inline-flex; align-items: center; min-height: 4.4rem; padding: .9rem 1.6rem; border: 1px solid rgba(49,33,16,.35); border-radius: 4px; font-family: var(--font-heading-family); font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--he-ink, #312110); background: #fff; transition: background .2s ease, color .2s ease; }
+  .bg-jump__links a:hover, .bg-jump__links a:focus-visible { background: var(--he-ink, #312110); color: #fff; }
+  .bg-jump__ship { margin: 1.8rem 0 0; font-size: 1.4rem; letter-spacing: .06em; color: rgba(49,33,16,.8); }
+  .he-article__body h2[id^="brim-"] { scroll-margin-top: 12rem; }
+
+  .bg-row { margin: 2.4rem 0 1rem; padding: 2rem 0 1.4rem; border-top: 1px solid rgba(49,33,16,.12); }
+  .bg-row__head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; }
+  .bg-row__eyebrow { font-family: var(--font-heading-family); font-size: 1.1rem; letter-spacing: .2em; text-transform: uppercase; color: var(--he-accent, #a88467); }
+  .bg-row__title { font-family: var(--font-heading-family); font-size: 1.6rem; letter-spacing: .06em; color: var(--he-ink, #312110); }
+  .bg-row__track { list-style: none; margin: 0 !important; padding: 0 0 1rem !important; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 17rem); gap: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .bg-card { margin: 0 !important; scroll-snap-align: start; }
+  .bg-card__link { display: flex; flex-direction: column; gap: .5rem; text-decoration: none !important; color: var(--he-ink, #312110) !important; }
+  .bg-card__media { display: block; aspect-ratio: 1 / 1; background: #f6f2ec; border-radius: 6px; overflow: hidden; }
+  .bg-card__media img { width: 100%; height: 100%; object-fit: cover; margin: 0 !important; border-radius: 0 !important; transition: transform .3s ease; }
+  .bg-card__link:hover .bg-card__media img { transform: scale(1.04); }
+  .bg-card__title { font-size: 1.35rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bg-card__price { font-size: 1.35rem; font-weight: 600; }
+  .bg-row__empty { padding: 1.6rem 1.8rem; background: #f6f2ec; border-radius: 6px; font-size: 1.5rem; line-height: 1.6; }
+  .bg-row__more { margin-top: .8rem; font-size: 1.3rem; letter-spacing: .08em; text-transform: uppercase; display: flex; gap: .8rem; flex-wrap: wrap; }
+  .bg-row__more a { color: var(--he-ink, #312110); text-decoration-color: var(--he-accent, #a88467); }
+
+  .bg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 4.4rem; padding: 1.1rem 2rem; border-radius: 4px; font-family: var(--font-heading-family); font-size: 1.25rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none !important; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+  .bg-btn--dark { background: var(--he-ink, #312110); color: #fff !important; border: 1px solid var(--he-ink, #312110); }
+  .bg-btn--dark:hover { background: #4a3428; border-color: #4a3428; }
+  .bg-btn--line { background: transparent; color: var(--he-ink, #312110) !important; border: 1px solid rgba(49,33,16,.35); }
+  .bg-btn--line:hover { border-color: var(--he-accent, #a88467); color: var(--he-accent, #a88467) !important; }
+
+  .bg-finder { margin: 3rem 0; padding: 2.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem; background: #e8d9c8; border-radius: 8px; }
+  .bg-finder__copy { flex: 1 1 28rem; display: flex; flex-direction: column; gap: .6rem; }
+  .bg-finder__title { font-family: var(--font-heading-family); font-size: 2rem; color: var(--he-ink, #312110); }
+  .bg-finder__text { font-size: 1.5rem; line-height: 1.55; color: rgba(49,33,16,.88); }
+  .bg-finder__actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+  .bg-signup { margin: 3rem 0; padding: 2.8rem 2.4rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .8rem; background: #312110; color: #e8d9c8; border-radius: 8px; }
+  .bg-signup__eyebrow { font-family: var(--font-heading-family); font-size: 1.1rem; letter-spacing: .22em; text-transform: uppercase; color: #a88467; }
+  .bg-signup__title { font-family: var(--font-heading-family); font-size: 2.2rem; line-height: 1.3; color: #fff; }
+  .bg-signup__text { font-size: 1.5rem; line-height: 1.55; max-width: 44rem; }
+  .bg-signup__form { margin-top: .8rem; width: 100%; max-width: 46rem; display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+  .bg-signup__input { flex: 1 1 22rem; min-height: 4.4rem; padding: 0 1.4rem; border: 1px solid #a88467; border-radius: 4px; background: #fff; color: #312110; font-size: 1.5rem; }
+  .bg-signup .bg-btn--dark { background: #a88467; border-color: #a88467; color: #312110 !important; }
+  .bg-signup .bg-btn--dark:hover { background: #e8d9c8; border-color: #e8d9c8; }
+  .bg-signup__done, .bg-signup__error { flex-basis: 100%; font-size: 1.5rem; color: #fff; }
+  .bg-signup__fine { font-size: 1.2rem; opacity: .75; }
+
+  @media screen and (max-width: 749px) {
+    .bg-row__track { grid-auto-columns: 62%; }
+    .bg-finder__actions, .bg-finder__actions .bg-btn { width: 100%; }
+    .bg-signup .bg-btn { width: 100%; }
+  }
+</style>

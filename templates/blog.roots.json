@@ -58,13 +58,12 @@
             "image": "shopify://shop_images/CAAE1744-9056-4B99-8063-657080996400.jpg"
           }
         },
-        "music": {
+        "name_change": {
           "type": "story",
           "settings": {
-            "title": "Music Promotion and Production",
-            "excerpt": "Before the hats, Zack was putting bands on stages. B-Side, Boom Kinetic, and Moon Ridge Productions.",
-            "link": "shopify://pages/music",
-            "image": "shopify://shop_images/moon-ridge-productions-boom-kinetic-sxsw-austin-night-stage.jpg"
+            "title": "Our Name Change",
+            "excerpt": "Rafter M is now Moon Ridge. Exact same people, exact same place. More brands, new name.",
+            "link": "shopify://blogs/rafter-m-hat-company-is-now-moon-ridge-company/rafter-m-hat-company-is-now-moon-ridge-company"
           }
         }
       },
@@ -74,7 +73,7 @@
         "podcast",
         "travel",
         "design",
-        "music"
+        "name_change"
       ],
       "settings": {
         "eyebrow": "Moon Ridge Hats and Heritage",

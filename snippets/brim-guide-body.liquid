@@ -1,0 +1,102 @@
+{%- comment -%}
+  Brim shapes guide body (article handle cowboy-hat-brim-shapes).
+  Splits article.content on <hr>, adds an anchor to each brim heading, and
+  places in-stock hats (custom.brim_shape) under each brim section. Adds a
+  Hat Finder prompt after JB and an email sign-up after "Width, face, and shade".
+{%- endcomment -%}
+{%- liquid
+  assign hat_finder_url = 'https://hatfinder.moonridgecompany.com'
+  assign hat_finder_app_store_url = 'https://apps.apple.com/us/app/hat-finder/id6767718895?itscg=30200&itsct=apps_box_link&mttnsubad=6767718895'
+  assign bg_coll = collections['hats-for-everyone']
+  assign bg_chunks = article.content | split: '<hr>'
+-%}
+{%- paginate bg_coll.products by 250 -%}
+{%- assign bg_products = bg_coll.products -%}
+{%- for chunk in bg_chunks -%}
+  {%- liquid
+    assign key = ''
+    assign out = chunk
+    assign value = ''
+    assign label = ''
+    if chunk contains '<h2>Flat / Pencil Curl</h2>'
+      assign key = 'flat'
+      assign value = 'Flat/Pencil Curl'
+      assign label = 'Flat / Pencil Curl'
+    elsif chunk contains '<h2>Snap Brim / Flanged Brim</h2>'
+      assign key = 'snap'
+      assign value = 'Snap Brim/Flanged Brim'
+      assign label = 'Snap / Flanged'
+    elsif chunk contains '<h2>RD (Round)</h2>'
+      assign key = 'rd'
+      assign value = 'RD (Round)'
+      assign label = 'RD (Round)'
+    elsif chunk contains '<h2>J (George Strait, Medium Curved)</h2>'
+      assign key = 'j'
+      assign value = 'J (George Strait, Medium Curved)'
+      assign label = 'J'
+    elsif chunk contains '<h2>JB (Bullrider)</h2>'
+      assign key = 'jb'
+      assign value = 'JB (Bullrider)'
+      assign label = 'JB (Bullrider)'
+    elsif chunk contains '<h2>CHL (Cool Hand Luke, Shovel, Reiner Low Sides)</h2>'
+      assign key = 'chl'
+      assign value = 'CHL (Cool Hand Luke, Shovel, Reiner Low Sides)'
+      assign label = 'CHL'
+    elsif chunk contains '<h2>U (Reiner High Sides)</h2>'
+      assign key = 'u'
+      assign value = 'U (Reiner High Sides)'
+      assign label = 'U (Reiner High Sides)'
+    elsif chunk contains '<h2>WTP (West Texas Punch, Rancher)</h2>'
+      assign key = 'wtp'
+      assign value = 'WTP (West Texas Punch, Rancher)'
+      assign label = 'WTP (West Texas Punch)'
+    elsif chunk contains '<h2>SC (Showmanship)</h2>'
+      assign key = 'sc'
+      assign value = 'SC (Showmanship)'
+      assign label = 'SC (Showmanship)'
+    endif
+    if key != ''
+      assign anchor = '<h2 id="brim-' | append: key | append: '">'
+      assign out = chunk | replace_first: '<h2>', anchor
+    endif
+  -%}
+  {{ out }}
+  {%- if key != '' -%}
+    {% render 'brim-guide-row', brim_value: value, brim_label: label, products: bg_products %}
+  {%- endif -%}
+  {%- if key == 'jb' -%}
+    <div class="bg-finder">
+      <div class="bg-finder__copy">
+        <span class="bg-finder__title">Not sure which brim is yours?</span>
+        <span class="bg-finder__text">Hat Finder asks about your head shape and the crown and brim you like, then matches you to hats we have in stock.</span>
+      </div>
+      <div class="bg-finder__actions">
+        <a class="bg-btn bg-btn--dark" href="{{ hat_finder_url }}">Try Hat Finder</a>
+        <a class="bg-btn bg-btn--line" href="{{ hat_finder_app_store_url }}" target="_blank" rel="noopener noreferrer">Get the iPhone app</a>
+      </div>
+    </div>
+  {%- endif -%}
+  {%- if chunk contains '<h2>Width, face, and shade</h2>' -%}
+    <div class="bg-signup">
+      <span class="bg-signup__eyebrow">Hat Education by email</span>
+      <span class="bg-signup__title">Get the next guide when it's published.</span>
+      <span class="bg-signup__text">New Hat Education guides and new hats on the wall, sent to your inbox.</span>
+      {%- form 'customer', id: 'BrimGuideSignup', class: 'bg-signup__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter,brim-guide">
+        {%- if form.posted_successfully? -%}
+          <span class="bg-signup__done" role="status">Thank you. You're on the list.</span>
+        {%- else -%}
+          <label class="visually-hidden" for="BrimGuideSignup-email">Email address</label>
+          <input id="BrimGuideSignup-email" class="bg-signup__input" type="email" name="contact[email]" placeholder="Email address" autocomplete="email" required>
+          <button type="submit" class="bg-btn bg-btn--dark">Sign up</button>
+          {%- if form.errors -%}
+            <span class="bg-signup__error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</span>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+      <span class="bg-signup__fine">Unsubscribe anytime.</span>
+    </div>
+  {%- endif -%}
+  {%- unless forloop.last -%}<hr>{%- endunless -%}
+{%- endfor -%}
+{%- endpaginate -%}

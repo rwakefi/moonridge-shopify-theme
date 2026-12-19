@@ -12,7 +12,6 @@
     "main": {
       "type": "main-page",
       "custom_css": [
-        ".main-page-title, .page-title, .page-header__title { display: none; }",
         ".page-width { max-width: 900px; }"
       ],
       "settings": {
@@ -51,7 +50,7 @@
           "type": "item",
           "settings": {
             "question": "Where is the store now?",
-            "answer": "<p>We moved just down the road. As of October 2026 you can find us at 2852 N. College Avenue, Fayetteville, AR 72703 — right next door to Base Camp Coffee.</p>"
+            "answer": "<p>Moon Ridge is at 2852 N. College Avenue, Fayetteville, AR 72703, right next door to Base Camp Coffee. Walk in Wednesday through Saturday, 11am to 6pm, or book a free fitting.</p>"
           }
         },
         "cat_shopping": {

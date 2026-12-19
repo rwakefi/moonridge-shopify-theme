@@ -18,15 +18,15 @@
             "desktop_image": "shopify://shop_images/moon-ridge-holiday-hero-desktop-1920x1080.png",
             "mobile_image": "shopify://shop_images/moon-ridge-holiday-hero-mobile-1080x1350.png",
             "cta_eyebrow": "",
-            "cta_support": "Want an Interactive Experience",
+            "cta_support": "Shop hats online or book a one-on-one fitting in Fayetteville.",
             "cta_music_art": false,
             "cta_background_image": "",
-            "button_label": "",
+            "button_label": "Shop All Hats",
             "button_link": "shopify://pages/shop-hats",
-            "secondary_label": "Try Hat Finder",
-            "secondary_link": "https://hatfinder.moonridgecompany.com",
+            "secondary_label": "Book a Free Fitting",
+            "secondary_link": "https://moonridgecompany.setmore.com",
             "app_store_label": "Download Hat Finder on the App Store",
-            "app_store_link": "https://apps.apple.com/us/app/hat-finder/id6767718895?itscg=30200&itsct=apps_box_link&mttnsubad=6767718895",
+            "app_store_link": "",
             "cta_background": "#ffffff",
             "cta_text_color": "#312110",
             "cta_accent_color": "#c4b49a",
@@ -490,7 +490,7 @@
         "text_EdwmCX": {
           "type": "text",
           "settings": {
-            "text": "<p>Our men's hat collection features a variety of styles, from rugged outdoor hats perfect for adventures to sleek, sophisticated designs ideal for urban settings.</p>",
+            "text": "<p>Shop cowboy, felt, straw, and everyday hats selected for men from Stetson, Resistol, and other heritage brands. Explore styles online or visit our Fayetteville shop for a one-on-one fitting.</p>",
             "text_style": "body"
           }
         },
@@ -567,7 +567,7 @@
         "text_adXeGi": {
           "type": "text",
           "settings": {
-            "text": "<p>Our collection offers an array of fashionable hats that combine elegance with practicality.</p>",
+            "text": "<p>Explore western, cowboy, felt, and straw hat styles for women from Stetson, Charlie 1 Horse, and other heritage makers. Shop online or visit Moon Ridge in Fayetteville to try on styles and find your fit.</p>",
             "text_style": "body"
           }
         },

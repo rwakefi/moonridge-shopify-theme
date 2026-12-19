@@ -303,8 +303,8 @@ cart-cross-sell[hidden],
 /*
   Phone layout (under 750px).
 
-  The item list used to be the only scrolling area, and the add-ons, Fit
-  Insurance and footer all took fixed space beneath it, which squeezed the item
+  The item list used to be the only scrolling area, and add-ons and the
+  footer took fixed space beneath it, which squeezed the item
   you just added down to a sliver. Here the whole drawer scrolls as one column
   (items first, then add-ons) while the header and the total + Check out footer
   stay pinned.
@@ -350,34 +350,6 @@ cart-cross-sell[hidden],
     font-size: 1rem;
     letter-spacing: 0;
     white-space: nowrap;
-  }
-
-  /* Fit Insurance as one compact row instead of a tall box. */
-  cart-drawer .fit-insurance-cart-upsell {
-    margin: 0 0.5rem 1.4rem;
-  }
-
-  cart-drawer .fit-insurance-cart-upsell__inner {
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 1.2rem;
-  }
-
-  cart-drawer .fit-insurance-cart-upsell__text {
-    font-size: 1.2rem;
-    line-height: 1.35;
-  }
-
-  cart-drawer .fit-insurance-cart-upsell__text strong {
-    font-size: 1.35rem;
-  }
-
-  cart-drawer .fit-insurance-cart-upsell .button {
-    min-width: 0;
-    min-height: 3.6rem !important;
-    padding: 0.6rem 1.6rem !important;
-    font-size: 1.2rem !important;
-    letter-spacing: 0.08em !important;
   }
 
   /* The chat bubble sat on top of the Check out area while the cart was open. */

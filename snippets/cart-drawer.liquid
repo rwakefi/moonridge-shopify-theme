@@ -607,6 +607,11 @@
             <span>Fast Support</span>
           </div>
         </div>
+        {%- if cart != empty and additional_checkout_buttons -%}
+          <div class="cart__dynamic-checkout-buttons additional-checkout-buttons" aria-label="Express checkout options">
+            {{ content_for_additional_checkout_buttons }}
+          </div>
+        {%- endif -%}
       </div>
     </div>
   </div>

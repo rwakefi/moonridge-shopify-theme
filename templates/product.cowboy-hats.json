@@ -173,24 +173,6 @@
         "padding_bottom": 8
       }
     },
-    "founders_review": {
-      "type": "founders-review",
-      "settings": {
-        "heading": "What Natalie and Zack Think About it:",
-        "heading_size": 24,
-        "intro_text": "<p>This is honest feedback from founders Natalie and Zack, If this section is visible, we are describing the item, not AI.</p>",
-        "show_signature": true,
-        "signature_text": "Natalie & Zack",
-        "signature_alignment": "left",
-        "background_color": "rgba(0,0,0,0)",
-        "heading_color": "#1f1d24",
-        "text_color": "#1f1d24",
-        "max_width": 1200,
-        "border_radius": 0,
-        "padding_top": 16,
-        "padding_bottom": 28
-      }
-    },
     "1775442747a0d0551f": {
       "type": "_blocks",
       "blocks": {
@@ -347,7 +329,6 @@
   },
   "order": [
     "main",
-    "founders_review",
     "1775442747a0d0551f",
     "1762310307c9efb84a",
     "17623102579ae9dead",

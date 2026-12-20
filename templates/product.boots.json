@@ -141,24 +141,6 @@
         "padding_bottom": 76
       }
     },
-    "founders_review": {
-      "type": "founders-review",
-      "settings": {
-        "heading": "What Natalie and Zack Think About it:",
-        "heading_size": 32,
-        "intro_text": "<p>This is honest feedback from founders Natalie and Zack about specific items that we have reviewed ourselves in our own words. If this section is visible, we describe what we think about this hat in our own words. This is not AI.</p>",
-        "show_signature": true,
-        "signature_text": "Natalie & Zack",
-        "signature_alignment": "left",
-        "background_color": "rgba(0,0,0,0)",
-        "heading_color": "#1f1d24",
-        "text_color": "#1f1d24",
-        "max_width": 1200,
-        "border_radius": 0,
-        "padding_top": 24,
-        "padding_bottom": 24
-      }
-    },
     "featured_collection_xLGdKg": {
       "type": "featured-collection",
       "name": "t:sections.featured-collection.presets.name",
@@ -246,7 +228,6 @@
   },
   "order": [
     "main",
-    "founders_review",
     "featured_collection_xLGdKg",
     "176179595271248401",
     "related-products",

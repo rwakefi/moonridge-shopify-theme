@@ -1,0 +1,75 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-podcast-episode",
+      "settings": {
+        "fallback_image": "shopify://shop_images/Podcast_Logo.png"
+      }
+    },
+    "shop_hats": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Shop the Podcast",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "best-sellers-hats",
+        "products_to_show": 12,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "navigation_on_desk": true,
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "show_rating": false,
+        "enable_quick_desc": false,
+        "quick_desc_legth": 90,
+        "quick_desc_size": 14,
+        "enable_quick_add": false,
+        "show_secondary_add": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "navigation_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 24
+      }
+    },
+    "shop_more": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Boots, Pendleton & More",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "best-sellers-beyond-hats",
+        "products_to_show": 12,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "navigation_on_desk": true,
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "show_rating": false,
+        "enable_quick_desc": false,
+        "quick_desc_legth": 90,
+        "quick_desc_size": 14,
+        "enable_quick_add": false,
+        "show_secondary_add": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "navigation_on_mobile": true,
+        "padding_top": 24,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": ["main", "shop_hats", "shop_more"]
+}

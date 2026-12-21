@@ -234,6 +234,16 @@
       border: 0;
     }
   }
+  .podcast-episode__desc a.podcast-episode__more {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #312110;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .podcast-episode__desc a.podcast-episode__more:hover { color: #C5A059; }
   .podcast-loading {
     text-align: center;
     padding: 40px;
@@ -440,6 +450,19 @@
     const loadMoreWrap = document.getElementById('podcastLoadMoreWrap');
     const loadMoreBtn = document.getElementById('podcastLoadMoreBtn');
     const episodesPerPage = parseInt(section.dataset.episodesPerPage, 10) || 6;
+    // Episode pages (Podcast blog posts), keyed by Riverside GUID and by title
+    const episodePages = {
+      {%- for a in blogs.podcast.articles -%}
+        {%- assign g = a.metafields.podcast.guid.value | default: a.metafields.podcast.guid -%}
+        {%- if g != blank -%}{{ g | downcase | json }}: {{ a.url | json }},{%- endif -%}
+        {{ a.title | downcase | strip | json }}: {{ a.url | json }},
+      {%- endfor -%}
+    };
+    function episodePageFor(item) {
+      const g = (item.guid || '').trim().toLowerCase();
+      const t = (item.title || '').trim().toLowerCase();
+      return episodePages[g] || episodePages[t] || '';
+    }
     let visibleCount = episodesPerPage;
     let isSearching = false;
 
@@ -666,17 +689,28 @@
         const episodeImage = item.thumbnail || (item.enclosure && item.enclosure.link) || fallbackImage;
         const isLatest = index === 0;
         const badgeHtml = isLatest ? '<span class="podcast-episode__badge">Latest Episode</span>' : '';
-        const episodeLink = item.link && item.link.trim() !== '' ? item.link : '';
+        const episodePage = episodePageFor(item);
+        const externalLink = item.link && item.link.trim() !== '' && item.link.indexOf('/pages/podcast') === -1 ? item.link : '';
         const safeTitle = escapeHtml(item.title);
-        const titleHtml = episodeLink
-          ? `<a href="${episodeLink}" target="_blank" rel="noopener noreferrer"><h2 class="podcast-episode__title">${safeTitle}</h2></a>`
-          : `<h2 class="podcast-episode__title">${safeTitle}</h2>`;
+        let titleHtml = `<h2 class="podcast-episode__title">${safeTitle}</h2>`;
+        if (episodePage) {
+          titleHtml = `<a href="${episodePage}"><h2 class="podcast-episode__title">${safeTitle}</h2></a>`;
+        } else if (externalLink) {
+          titleHtml = `<a href="${externalLink}" target="_blank" rel="noopener noreferrer"><h2 class="podcast-episode__title">${safeTitle}</h2></a>`;
+        }
+        const imgTag = `<img src="${episodeImage}" alt="${safeTitle}" width="120" height="120" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async">`;
+        const imageHtml = episodePage
+          ? `<a href="${episodePage}" tabindex="-1" aria-hidden="true">${imgTag}</a>`
+          : imgTag;
+        const moreHtml = episodePage
+          ? `<a class="podcast-episode__more" href="${episodePage}">Episode details &rarr;</a>`
+          : '';
         const imageLoading = index === 0 ? 'eager' : 'lazy';
 
         const episodeHtml = `
           <div class="podcast-episode" data-index="${index}" data-title="${item.title.toLowerCase().replace(/"/g, '&quot;')}">
             <div class="podcast-episode__image">
-              <img src="${episodeImage}" alt="${safeTitle}" width="120" height="120" loading="${imageLoading}" decoding="async">
+              ${imageHtml}
             </div>
             <div class="podcast-episode__content">
               <div class="podcast-episode__headline">
@@ -689,6 +723,7 @@
               <div class="podcast-episode__body">
                 <div class="podcast-episode__desc">
                   <p>${escapeHtml(textSnippet)}</p>
+                  ${moreHtml}
                 </div>
                 ${buildPlatformLinksHtml()}
               </div>

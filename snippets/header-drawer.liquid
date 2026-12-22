@@ -67,7 +67,7 @@
                     >
                       {{ link.title | escape }}
                     </a>
-                  {%- elsif roots_menu_match -%}
+                  {%- elsif roots_menu_match and link.links == blank -%}
                     <a
                       id="HeaderDrawer-{{ link.handle }}"
                       href="{{ roots_blog_url }}"
@@ -99,6 +99,20 @@
                             {{ link.title | escape }}
                           </button>
                           <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                            {%- if roots_menu_match -%}
+                              <li>
+                                <a
+                                  id="HeaderDrawer-{{ link.handle }}-all"
+                                  href="{{ roots_blog_url }}"
+                                  class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
+                                  {% if link.current %}
+                                    aria-current="page"
+                                  {% endif %}
+                                >
+                                  All {{ link.title | escape }}
+                                </a>
+                              </li>
+                            {%- endif -%}
                             {%- for childlink in link.links -%}
                               <li>
                                 {%- if childlink.links == blank -%}

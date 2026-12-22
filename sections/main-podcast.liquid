@@ -463,6 +463,22 @@
       const t = (item.title || '').trim().toLowerCase();
       return episodePages[g] || episodePages[t] || '';
     }
+    // Guest photo for each episode = the Podcast blog post's featured image
+    const episodeImages = {
+      {%- for a in blogs.podcast.articles -%}
+        {%- if a.image != blank -%}
+          {%- assign g = a.metafields.podcast.guid.value | default: a.metafields.podcast.guid -%}
+          {%- assign img = a.image | image_url: width: 360, height: 360, crop: 'center' -%}
+          {%- if g != blank -%}{{ g | downcase | json }}: {{ img | json }},{%- endif -%}
+          {{ a.title | downcase | strip | json }}: {{ img | json }},
+        {%- endif -%}
+      {%- endfor -%}
+    };
+    function episodeImageFor(item) {
+      const g = (item.guid || '').trim().toLowerCase();
+      const t = (item.title || '').trim().toLowerCase();
+      return episodeImages[g] || episodeImages[t] || '';
+    }
     let visibleCount = episodesPerPage;
     let isSearching = false;
 
@@ -686,7 +702,7 @@
           textSnippet = textSnippet.substring(0, 200) + '...';
         }
 
-        const episodeImage = item.thumbnail || (item.enclosure && item.enclosure.link) || fallbackImage;
+        const episodeImage = episodeImageFor(item) || item.thumbnail || (item.enclosure && item.enclosure.link) || fallbackImage;
         const isLatest = index === 0;
         const badgeHtml = isLatest ? '<span class="podcast-episode__badge">Latest Episode</span>' : '';
         const episodePage = episodePageFor(item);

@@ -1,0 +1,117 @@
+{%- comment -%}
+  Rotating hero photos. Slide 1 is the block's own image; this adds up to
+  four more on top of it and fades between them.
+  Usage: {% render 'mr-hero-rotation', block: block %}
+{%- endcomment -%}
+{%- assign extra_count = 0 -%}
+{%- capture extra_slides -%}
+  {%- for i in (2..5) -%}
+    {%- assign desktop_key = 'desktop_image_' | append: i -%}
+    {%- assign mobile_key = 'mobile_image_' | append: i -%}
+    {%- assign desktop = block.settings[desktop_key] -%}
+    {%- assign mobile = block.settings[mobile_key] | default: desktop -%}
+    {%- if desktop != blank -%}
+      {%- assign extra_count = extra_count | plus: 1 -%}
+      <picture class="mr-hero-rotation__slide" data-slide>
+        <source
+          media="(min-width: 750px)"
+          srcset="{{ desktop | image_url: width: 960 }} 960w, {{ desktop | image_url: width: 1440 }} 1440w, {{ desktop | image_url: width: 1920 }} 1920w"
+          sizes="100vw"
+        >
+        <img
+          src="{{ mobile | image_url: width: 750 }}"
+          srcset="{{ mobile | image_url: width: 750 }} 750w, {{ mobile | image_url: width: 1080 }} 1080w"
+          sizes="100vw"
+          alt="{{ mobile.alt | default: desktop.alt | escape }}"
+          loading="lazy"
+          fetchpriority="low"
+          width="1080"
+          height="1350"
+        >
+      </picture>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if extra_count > 0 -%}
+  {%- assign slide_total = extra_count | plus: 1 -%}
+  <mr-hero-rotation class="mr-hero-rotation" data-seconds="{{ block.settings.rotation_seconds | default: 6 }}">
+    {{ extra_slides }}
+    <div class="mr-hero-rotation__controls" role="group" aria-label="Homepage photos">
+      {%- for n in (1..slide_total) -%}
+        <button type="button" class="mr-hero-rotation__dot" data-dot aria-label="Show photo {{ n }} of {{ slide_total }}"{% if n == 1 %} aria-current="true"{% endif %}></button>
+      {%- endfor -%}
+      <button type="button" class="mr-hero-rotation__toggle" data-toggle aria-label="Pause photos">
+        <svg data-icon-pause viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
+        <svg data-icon-play viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" hidden><path fill="currentColor" d="M4 2l10 6-10 6z"/></svg>
+      </button>
+    </div>
+  </mr-hero-rotation>
+
+<style>
+  .mr-hero-rotation { position: absolute; inset: 0; display: block; pointer-events: none; }
+  .mr-hero-rotation__slide { position: absolute; inset: 0; display: block; opacity: 0; visibility: hidden; transition: opacity 0.9s ease, visibility 0s linear 0.9s; }
+  .mr-hero-rotation__slide.is-visible { opacity: 1; visibility: visible; transition: opacity 0.9s ease, visibility 0s; }
+  .mr-hero-rotation__slide.is-instant { transition: none; }
+  .mr-hero-rotation__slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mr-hero-rotation__controls { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; padding: 0 6px; border-radius: 999px; background: rgb(49 33 16 / 0.6); pointer-events: auto; }
+  .mr-hero-rotation__controls button { display: flex; align-items: center; justify-content: center; width: 28px; height: 32px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+  .mr-hero-rotation__dot::before { content: ''; width: 8px; height: 8px; border: 1px solid #fff; border-radius: 50%; }
+  .mr-hero-rotation__dot[aria-current='true']::before { background: #fff; }
+  .mr-hero-rotation__controls button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 6px; }
+  .mr-hero-rotation__controls svg[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .mr-hero-rotation__slide, .mr-hero-rotation__slide.is-visible { transition: none; } }
+</style>
+
+<script>
+  if (!customElements.get('mr-hero-rotation')) {
+    customElements.define('mr-hero-rotation', class extends HTMLElement {
+      connectedCallback() {
+        this.slides = [null, ...this.querySelectorAll('[data-slide]')];
+        this.dots = [...this.querySelectorAll('[data-dot]')];
+        this.toggle = this.querySelector('[data-toggle]');
+        this.current = 0;
+        this.paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.dots.forEach((dot, i) => { dot.onclick = () => { this.setPaused(true); this.show(i); }; });
+        this.toggle.onclick = () => this.setPaused(!this.paused);
+        this.setPaused(this.paused);
+      }
+      disconnectedCallback() { clearInterval(this.timer); }
+      setPaused(paused) {
+        this.paused = paused;
+        clearInterval(this.timer);
+        if (!paused) {
+          const seconds = Number(this.dataset.seconds) || 6;
+          this.timer = setInterval(() => { if (!document.hidden) this.show((this.current + 1) % this.slides.length); }, seconds * 1000);
+        }
+        this.toggle.setAttribute('aria-label', paused ? 'Play photos' : 'Pause photos');
+        this.toggle.querySelector('[data-icon-pause]').toggleAttribute('hidden', paused);
+        this.toggle.querySelector('[data-icon-play]').toggleAttribute('hidden', !paused);
+      }
+      show(next) {
+        if (next === this.current) return;
+        clearTimeout(this.settle);
+        const from = this.slides[this.current];
+        const to = this.slides[next];
+        this.slides.forEach((s) => { if (s && s !== from && s !== to) s.classList.remove('is-visible'); });
+        if (next > this.current) {
+          /* The next photo sits above this one: fade it in, then clear what is under it. */
+          to.classList.remove('is-instant');
+          to.classList.add('is-visible');
+          this.settle = setTimeout(() => {
+            if (!from) return;
+            from.classList.add('is-instant');
+            from.classList.remove('is-visible');
+          }, 950);
+        } else {
+          /* The next photo sits underneath: show it at once and fade this one out. */
+          if (to) to.classList.add('is-instant', 'is-visible');
+          from.classList.remove('is-instant', 'is-visible');
+        }
+        this.current = next;
+        this.dots.forEach((dot, i) => (i === next ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+      }
+    });
+  }
+</script>
+{%- endif -%}

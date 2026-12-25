@@ -300,6 +300,7 @@
         </div>
       </div>
     {% endif %}
+    {% render 'mr-hero-rotation', block: block %}
   </div>
 
   {%- if block.settings.button_label != blank or block.settings.secondary_label != blank or block.settings.app_store_link != blank -%}
@@ -376,6 +377,61 @@
       "id": "mobile_image",
       "label": "Mobile image",
       "info": "Recommended size: 1080 x 1350 pixels. If not set, desktop image will be used."
+    },
+    {
+      "type": "header",
+      "content": "Rotating photos",
+      "info": "Add a second photo to turn the hero into a slideshow."
+    },
+    {
+      "type": "range",
+      "id": "rotation_seconds",
+      "label": "Seconds per photo",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "default": 6
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image_2",
+      "label": "Desktop image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image_2",
+      "label": "Mobile image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image_3",
+      "label": "Desktop image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image_3",
+      "label": "Mobile image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image_4",
+      "label": "Desktop image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image_4",
+      "label": "Mobile image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image_5",
+      "label": "Desktop image 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image_5",
+      "label": "Mobile image 5"
     },
     {
       "type": "header",

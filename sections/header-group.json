@@ -14,6 +14,13 @@
     "announcement_bar_MVm44A": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_holiday_break": {
+          "type": "announcement",
+          "settings": {
+            "text": "Closed Sat., Dec. 26. Open Wed., Dec. 30, 11am–6pm. Closed New Year’s Day, Jan. 1.",
+            "link": ""
+          }
+        },
         "announcement_hatbar": {
           "type": "announcement",
           "settings": {
@@ -51,6 +58,7 @@
         }
       },
       "block_order": [
+        "announcement_holiday_break",
         "announcement_hatbar",
         "announcement_biBzBi",
         "announcement_XtEeHM",

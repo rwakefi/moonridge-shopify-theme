@@ -1,0 +1,19 @@
+{%- comment -%}
+  Wording over the homepage hero photos.
+  Usage: {% render 'mr-hero-caption', block: block %}
+{%- endcomment -%}
+{%- if block.settings.caption_title != blank or block.settings.caption_subtitle != blank or block.settings.caption_line != blank -%}
+<div class="mr-hero-caption">
+  {%- if block.settings.caption_title != blank -%}<p class="mr-hero-caption__title">{{ block.settings.caption_title | escape }}</p>{%- endif -%}
+  {%- if block.settings.caption_subtitle != blank -%}<p class="mr-hero-caption__subtitle">{{ block.settings.caption_subtitle | escape }}</p>{%- endif -%}
+  {%- if block.settings.caption_line != blank -%}<p class="mr-hero-caption__line">{{ block.settings.caption_line | escape }}</p>{%- endif -%}
+</div>
+<style>
+  .mr-hero-caption { position: absolute; z-index: 1; inset: auto 0 0; padding: 110px 20px 56px; text-align: center; color: #fff; pointer-events: none; background: linear-gradient(to top, rgb(49 33 16 / 0.82), rgb(49 33 16 / 0.6) 45%, rgb(49 33 16 / 0)); }
+  .mr-hero-caption p { margin: 0; color: #fff; }
+  .mr-hero-caption .mr-hero-caption__title { font-family: 'customfont', 'Cinzel', Georgia, serif; font-size: clamp(28px, 4.6vw, 70px); line-height: 1.1; letter-spacing: 0.1em; text-indent: 0.1em; text-transform: uppercase; }
+  .mr-hero-caption .mr-hero-caption__subtitle { display: inline-block; margin-top: 8px; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / 0.7); font-family: 'customfont', 'Cinzel', Georgia, serif; font-size: clamp(13px, 1.6vw, 24px); line-height: 1.2; letter-spacing: 0.22em; text-indent: 0.22em; text-transform: uppercase; }
+  .mr-hero-caption .mr-hero-caption__line { margin-top: 12px; font-size: clamp(15px, 1.4vw, 20px); line-height: 1.4; letter-spacing: 0.04em; }
+  .mr-hero-rotation__controls { z-index: 2; }
+</style>
+{%- endif -%}

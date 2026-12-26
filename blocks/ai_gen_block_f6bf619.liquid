@@ -300,6 +300,7 @@
         </div>
       </div>
     {% endif %}
+    {% render 'mr-hero-caption', block: block %}
     {% render 'mr-hero-rotation', block: block %}
   </div>
 
@@ -432,6 +433,25 @@
       "type": "image_picker",
       "id": "mobile_image_5",
       "label": "Mobile image 5"
+    },
+    {
+      "type": "header",
+      "content": "Wording over the photos"
+    },
+    {
+      "type": "text",
+      "id": "caption_title",
+      "label": "Headline"
+    },
+    {
+      "type": "text",
+      "id": "caption_subtitle",
+      "label": "Smaller line under the headline"
+    },
+    {
+      "type": "text",
+      "id": "caption_line",
+      "label": "Tagline"
     },
     {
       "type": "header",
